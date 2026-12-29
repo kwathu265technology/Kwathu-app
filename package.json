@@ -19,6 +19,6 @@
     "appId": "com.kwathu.app",
     "productName": "KWATHU",
     "files": ["electron/**/*", "www/**/*"],
-    "win": { "target": "portable" }
+    "win": { "target": "portable", "icon": "resources/icon.png" }
   }
 }
