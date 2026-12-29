@@ -11,6 +11,17 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - run: npm install
       - run: npx cap add android
+      - name: Icon and splash from JPG
+        run: |
+          python3 -m pip install pillow
+          python3 - <<'PY'
+          from PIL import Image
+          icon = Image.open("resources/icon.jpg").convert("RGB")
+          icon.resize((1024,1024)).save("resources/icon.png")
+          splash = Image.open("resources/splash.jpg").convert("RGB")
+          splash.resize((2732,2732)).save("resources/splash.png")
+          PY
+          npx @capacitor/assets@3 generate --android
       - name: Block screenshot and recording
         run: |
           python3 - <<'PY'
@@ -26,8 +37,6 @@ jobs:
               s = s.rstrip()
               s = s[:s.rfind("}")] + method + "}\n"
               p.write_text(s)
-          print(p)
-          print(p.read_text())
           PY
       - run: npx cap sync android
       - run: cd android && ./gradlew assembleDebug
